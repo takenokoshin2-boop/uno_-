@@ -1,0 +1,1025 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UNI - 寿司屋のカードゲーム</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #f4ead7;
+    color: #38251b;
+    font-family: "Yu Gothic", "Meiryo", sans-serif;
+    text-align: center;
+    padding: 20px;
+}
+
+/* ヘッダー */
+header {
+    max-width: 900px;
+    margin: 0 auto 25px;
+    padding: 20px;
+    background: #652b20;
+    color: #fff4df;
+    border-bottom: 7px solid #b88a45;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px #5b352533;
+}
+
+header h1 {
+    font-size: 55px;
+    letter-spacing: 12px;
+    margin: 5px;
+    font-family: serif;
+}
+
+header p {
+    letter-spacing: 5px;
+    color: #e9cda0;
+    margin: 5px;
+    font-size: 13px;
+}
+
+.logo {
+    width: 250px;
+    max-width: 80%;
+    height: auto;
+    display: block;
+    margin: 10px auto;
+    object-fit: contain;
+}
+
+.noren {
+    display: flex;
+    justify-content: center;
+    gap: 7px;
+    margin-top: 15px;
+}
+
+.noren span {
+    display: block;
+    width: 45px;
+    height: 17px;
+    background: #9f3024;
+    border-radius: 2px 2px 7px 7px;
+}
+
+/* パネル */
+.panel {
+    max-width: 850px;
+    margin: 20px auto;
+    padding: 25px;
+    background: #fffaf0;
+    border: 2px solid #d5bc91;
+    border-radius: 12px;
+    box-shadow: 0 5px 12px #63432618;
+}
+
+h2 {
+    color: #782e20;
+    font-family: serif;
+    letter-spacing: 2px;
+}
+
+h3 {
+    color: #71422c;
+}
+
+.small {
+    font-size: 13px;
+    color: #9b795b;
+}
+
+/* 入力欄 */
+input {
+    padding: 12px;
+    margin: 6px;
+    font-size: 16px;
+    background: #fffdf8;
+    border: 1px solid #c7a779;
+    border-radius: 6px;
+    color: #38251b;
+}
+
+/* ボタン */
+button {
+    padding: 12px 22px;
+    margin: 6px;
+    border: none;
+    border-radius: 6px;
+    background: #813b2b;
+    color: #fff8e9;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.15s;
+    box-shadow: 0 3px 0 #52251b;
+}
+
+button:hover:not(:disabled) {
+    background: #a44b35;
+    transform: translateY(-2px);
+}
+
+button:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow: none;
+}
+
+button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+#game {
+    display: none;
+}
+
+/* プレイヤー */
+#turnText {
+    color: #8b3425;
+    font-size: 27px;
+    font-family: serif;
+}
+
+#playerInfo {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 9px;
+    margin: 20px;
+}
+
+.player-chip {
+    padding: 10px 16px;
+    background: #eee0c6;
+    border: 1px solid #c8a978;
+    border-radius: 5px;
+    color: #563625;
+}
+
+/* 場のカード */
+.current-area {
+    max-width: 400px;
+    margin: 20px auto;
+    padding: 20px;
+    background: #f0e2c8;
+    border: 2px solid #c9a875;
+    border-radius: 10px;
+}
+
+#currentCard {
+    display: flex;
+    justify-content: center;
+    margin: 15px;
+}
+
+/* カード */
+.card {
+    width: 68px;
+    height: 100px;
+    border: 4px solid #fff9e9;
+    border-radius: 12px;
+    font-size: 30px;
+    font-weight: bold;
+    color: white;
+    box-shadow: 0 4px 8px #0003;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.red {
+    background: linear-gradient(145deg, #e85b4c, #a92620);
+}
+
+.blue {
+    background: linear-gradient(145deg, #5795c5, #20547e);
+}
+
+.yellow {
+    background: linear-gradient(145deg, #f4d36a, #b88722);
+    color: #4d3210;
+}
+
+.green {
+    background: linear-gradient(145deg, #65a779, #286442);
+}
+
+.card:disabled {
+    opacity: 0.28;
+    filter: grayscale(0.65);
+}
+
+/* 手札 */
+#hand {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 25px auto;
+    min-height: 110px;
+}
+
+#message {
+    color: #8a3a28;
+    font-size: 18px;
+    font-weight: bold;
+    min-height: 30px;
+}
+
+/* 引くボタン */
+#drawButton {
+    background: #b78a3d;
+    box-shadow: 0 3px 0 #80602b;
+}
+
+#drawButton:hover:not(:disabled) {
+    background: #d0a34f;
+}
+
+/* ターン終了ボタン */
+#finishButton {
+    background: #52734d;
+    box-shadow: 0 3px 0 #344b30;
+}
+
+/* ターン交代 */
+#passScreen {
+    display: none;
+    padding: 35px 10px;
+    background: #f0e3ce;
+    border-radius: 10px;
+    border: 1px dashed #b98d5b;
+}
+
+#passScreen h2 {
+    font-size: 29px;
+    color: #8a3425;
+}
+
+#passScreen p {
+    color: #82644b;
+}
+
+#passScreen button {
+    background: #a17a3d;
+}
+
+#startButton {
+    font-size: 19px;
+    padding: 14px 35px;
+}
+
+.footer {
+    color: #987b5b;
+    font-size: 12px;
+    margin: 30px;
+}
+
+@media(max-width: 500px) {
+    body {
+        padding: 8px;
+    }
+
+    header h1 {
+        font-size: 42px;
+    }
+
+    .panel {
+        padding: 13px;
+    }
+
+    .card {
+        width: 53px;
+        height: 80px;
+        font-size: 23px;
+    }
+
+    #hand {
+        gap: 6px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <p>いらっしゃいませ</p>
+    <img src="uni_555_transparent.png" alt="UNIのロゴ" class="logo">
+    <p>寿司屋風カードゲーム</p>
+
+    <div class="noren">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+</header>
+
+<!-- 設定画面 -->
+<div id="setting" class="panel">
+
+    <h2>🍣 ご来店人数</h2>
+
+    <p>プレイ人数を選んでください（2～6人）</p>
+
+    <input
+        type="number"
+        id="playerCount"
+        min="2"
+        max="6"
+        value="2"
+    >
+
+    <button onclick="createNameInputs()">
+        名前を入力する
+    </button>
+
+    <div id="nameInputs"></div>
+
+    <br>
+
+    <button id="startButton" onclick="startGame()">
+        UNI 開店！
+    </button>
+
+    <p class="small">UNOの寿司屋風カードゲーム</p>
+
+</div>
+
+<!-- ゲーム画面 -->
+<div id="game" class="panel">
+
+    <h2 id="turnText"></h2>
+
+    <div id="playerInfo"></div>
+
+    <div class="current-area">
+
+        <h3>🍵 場に出ているカード</h3>
+
+        <div id="currentCard"></div>
+
+        <p id="plusInfo"></p>
+
+    </div>
+
+    <p id="message"></p>
+
+    <!-- 手札 -->
+    <div id="handArea">
+
+        <h3>🍣 お客様の手札</h3>
+
+        <div id="hand"></div>
+
+        <button id="drawButton" onclick="drawCard()">
+            1枚引く・パス
+        </button>
+
+        <button
+            id="finishButton"
+            onclick="finishTurn()"
+            hidden
+        >
+            このターンを終了する
+        </button>
+
+    </div>
+
+    <!-- 交代画面 -->
+    <div id="passScreen">
+
+        <h2>🍵 お席の交代</h2>
+
+        <p>
+            次のお客様に手札が見えないようにしてください。
+        </p>
+
+        <p>準備ができたらボタンを押してください。</p>
+
+        <button onclick="nextTurn()">
+            次のお客様へ
+        </button>
+
+    </div>
+
+    <!-- ホームに戻るボタン -->
+    <button id="homeButton" onclick="returnHome()" hidden>
+        🏠 ホームに戻る
+    </button>
+
+</div>
+
+<div class="footer">
+    UNI SUSHI CARD GAME
+</div>
+
+<script>
+
+// ========================
+// カード設定
+// ========================
+
+const colors = [
+    { name: "red", symbol: "🟥" },
+    { name: "blue", symbol: "🟦" },
+    { name: "yellow", symbol: "🟨" },
+    { name: "green", symbol: "🟩" }
+];
+
+const values = [
+    "1","2","3","4","5","6","7","8","9",
+    "+","s","r"
+];
+
+
+// ========================
+// ゲーム変数
+// ========================
+
+let names = [];
+let players = [];
+
+let currentTurn = 0;
+let direction = 1;
+
+let currentCard = null;
+
+let skipCount = 0;
+let plus = 0;
+
+let waiting = false;
+let gameEnd = false;
+
+let chainActive = false;
+let chainValue = null;
+
+
+// ========================
+// カード作成
+// ========================
+
+function randomCard() {
+
+    let color = colors[
+        Math.floor(Math.random() * colors.length)
+    ];
+
+    let value = values[
+        Math.floor(Math.random() * values.length)
+    ];
+
+    return {
+        color: color.symbol,
+        colorName: color.name,
+        value: value
+    };
+
+}
+
+
+// 最初は数字カード
+function randomNumberCard() {
+
+    let card;
+
+    do {
+        card = randomCard();
+    } while (
+        card.value === "+" ||
+        card.value === "s" ||
+        card.value === "r"
+    );
+
+    return card;
+
+}
+
+
+// ========================
+// 名前入力欄
+// ========================
+
+function createNameInputs() {
+
+    let count = Number(
+        document.getElementById("playerCount").value
+    );
+
+    if (
+        !Number.isInteger(count) ||
+        count < 2 ||
+        count > 6
+    ) {
+        alert("2～6人で入力してください");
+        return;
+    }
+
+    let area = document.getElementById("nameInputs");
+
+    area.innerHTML = "";
+
+    for (let i = 0; i < count; i++) {
+
+        let p = document.createElement("p");
+
+        let label = document.createTextNode(
+            (i + 1) + "人目："
+        );
+
+        let input = document.createElement("input");
+
+        input.id = "name" + i;
+        input.placeholder = "お名前";
+        input.maxLength = 15;
+
+        p.appendChild(label);
+        p.appendChild(input);
+
+        area.appendChild(p);
+
+    }
+
+}
+
+
+// ========================
+// ゲーム開始
+// ========================
+
+function startGame() {
+
+    let count = Number(
+        document.getElementById("playerCount").value
+    );
+
+    if (
+        !Number.isInteger(count) ||
+        count < 2 ||
+        count > 6
+    ) {
+        alert("2～6人で入力してください");
+        return;
+    }
+
+    names = [];
+
+    for (let i = 0; i < count; i++) {
+
+        let input = document.getElementById("name" + i);
+
+        if (!input || input.value.trim() === "") {
+            alert("全員の名前を入力してください");
+            return;
+        }
+
+        names.push(input.value.trim());
+
+    }
+
+    players = [];
+
+    // 7枚ずつ配る
+    for (let i = 0; i < count; i++) {
+
+        let hand = [];
+
+        for (let j = 0; j < 7; j++) {
+            hand.push(randomCard());
+        }
+
+        players.push(hand);
+
+    }
+
+    currentTurn = 0;
+    direction = 1;
+
+    currentCard = randomNumberCard();
+
+    skipCount = 0;
+    plus = 0;
+
+    waiting = false;
+    gameEnd = false;
+
+    chainActive = false;
+    chainValue = null;
+
+    document.getElementById("homeButton").hidden = true;
+
+    document.getElementById("setting").style.display = "none";
+    document.getElementById("game").style.display = "block";
+
+    showGame();
+
+}
+
+
+// ========================
+// カードを出せるか判定
+// ========================
+
+function canPlay(card) {
+
+    if (gameEnd || waiting) {
+        return false;
+    }
+
+    // 2枚目以降は同じ数字・記号だけ
+    if (chainActive) {
+        return card.value === chainValue;
+    }
+
+    // +カードが積まれているとき
+    if (plus > 0) {
+        return card.value === "+";
+    }
+
+    // 最初の1枚は同じ色 OR 同じ数字・記号
+    return (
+        card.color === currentCard.color ||
+        card.value === currentCard.value
+    );
+
+}
+
+
+// ========================
+// プレイヤーの枚数表示
+// ========================
+
+function updatePlayerInfo() {
+
+    let info = document.getElementById("playerInfo");
+
+    info.innerHTML = "";
+
+    for (let i = 0; i < names.length; i++) {
+
+        let chip = document.createElement("div");
+
+        chip.className = "player-chip";
+
+        chip.textContent =
+            names[i] + "　" + players[i].length + "枚";
+
+        info.appendChild(chip);
+
+    }
+
+}
+
+
+// ========================
+// 場のカード表示
+// ========================
+
+function updateCurrentCard() {
+
+    let field = document.getElementById("currentCard");
+
+    field.innerHTML = "";
+
+    let cardButton = document.createElement("div");
+
+    cardButton.className =
+        "card " + currentCard.colorName;
+
+    cardButton.textContent = currentCard.value;
+
+    field.appendChild(cardButton);
+
+}
+
+
+// ========================
+// 手札カード作成
+// ========================
+
+function createCardButton(card, index) {
+
+    let button = document.createElement("button");
+
+    button.className = "card " + card.colorName;
+    button.textContent = card.value;
+
+    button.disabled = !canPlay(card);
+
+    button.onclick = function() {
+
+        if (!canPlay(players[currentTurn][index])) {
+            return;
+        }
+
+        playCard(index);
+
+    };
+
+    return button;
+
+}
+
+
+// ========================
+// ゲーム画面
+// ========================
+
+function showGame() {
+
+    if (gameEnd) return;
+
+    document.getElementById("turnText").textContent =
+        "🍣 " + names[currentTurn] + " の番です";
+
+    updatePlayerInfo();
+    updateCurrentCard();
+
+    // +カードの枚数
+    if (plus > 0) {
+
+        document.getElementById("plusInfo").textContent =
+            "次の人は " + plus +
+            "枚引くか、＋カードを出してください";
+
+    } else {
+
+        document.getElementById("plusInfo").textContent = "";
+
+    }
+
+    // 手札表示
+    let handArea = document.getElementById("hand");
+
+    handArea.innerHTML = "";
+
+    let hand = players[currentTurn];
+
+    for (let i = 0; i < hand.length; i++) {
+
+        handArea.appendChild(
+            createCardButton(hand[i], i)
+        );
+
+    }
+
+    // メッセージ
+    if (chainActive) {
+
+        document.getElementById("message").textContent =
+            "同じ数字・記号のカードを続けて出せます";
+
+    } else if (plus > 0) {
+
+        document.getElementById("message").textContent =
+            plus + "枚引くか、＋カードを出してください";
+
+    } else {
+
+        document.getElementById("message").textContent =
+            "出せるカードを選んでください";
+
+    }
+
+    document.getElementById("handArea").style.display = "block";
+    document.getElementById("passScreen").style.display = "none";
+
+    document.getElementById("drawButton").disabled =
+        chainActive;
+
+    document.getElementById("finishButton").hidden =
+        !chainActive;
+
+}
+
+
+// ========================
+// カードを出す
+// ========================
+
+function playCard(index) {
+
+    if (gameEnd || waiting) return;
+
+    let hand = players[currentTurn];
+
+    if (
+        !Number.isInteger(index) ||
+        index < 0 ||
+        index >= hand.length
+    ) {
+        return;
+    }
+
+    let card = hand[index];
+
+    if (!canPlay(card)) {
+        return;
+    }
+
+    // 手札から削除
+    hand.splice(index, 1);
+
+    // 場のカードを更新
+    currentCard = card;
+
+    // 連続出しを開始・継続
+    chainActive = true;
+    chainValue = card.value;
+
+    // スキップ
+    if (card.value === "s") {
+        skipCount++;
+    }
+
+    // リバース
+    else if (card.value === "r") {
+        direction *= -1;
+    }
+
+    // +カード
+    else if (card.value === "+") {
+        plus += 2;
+    }
+
+    // 勝利判定
+    if (hand.length === 0) {
+
+        gameEnd = true;
+
+        updateCurrentCard();
+        updatePlayerInfo();
+
+        document.getElementById("turnText").textContent =
+            "🍣 " + names[currentTurn] + " の優勝！";
+
+        document.getElementById("message").textContent =
+            "おめでとうございます！本日の大将です！";
+
+        document.getElementById("handArea").style.display = "none";
+        document.getElementById("passScreen").style.display = "none";
+
+        document.getElementById("plusInfo").textContent = "";
+
+        // ホームボタンを表示
+        document.getElementById("homeButton").hidden = false;
+
+        return;
+
+    }
+
+    // 手札を更新して、さらにカードを出せるようにする
+    showGame();
+
+}
+
+
+// ========================
+// ターン終了
+// ========================
+
+function finishTurn() {
+
+    if (!chainActive || gameEnd || waiting) return;
+
+    waiting = true;
+
+    document.getElementById("handArea").style.display = "none";
+    document.getElementById("passScreen").style.display = "block";
+
+    document.getElementById("message").textContent =
+        "お会計です！次のお客様へどうぞ。";
+
+}
+
+
+// ========================
+// カードを引く
+// ========================
+
+function drawCard() {
+
+    if (waiting || gameEnd || chainActive) return;
+
+    let hand = players[currentTurn];
+
+    let drawCount = 1;
+
+    // +カードを受けている場合
+    if (plus > 0) {
+
+        drawCount = plus;
+        plus = 0;
+
+    }
+
+    // カードを引く
+    for (let i = 0; i < drawCount; i++) {
+        hand.push(randomCard());
+    }
+
+    updatePlayerInfo();
+
+    waiting = true;
+
+    document.getElementById("handArea").style.display = "none";
+    document.getElementById("passScreen").style.display = "block";
+
+    document.getElementById("message").textContent =
+        names[currentTurn] + " は " + drawCount + "枚引きました。";
+
+    document.getElementById("plusInfo").textContent = "";
+
+}
+
+
+// ========================
+// 次の人へ
+// ========================
+
+function nextTurn() {
+
+    if (!waiting || gameEnd) return;
+
+    // 次の人へ移動
+    currentTurn = (
+        currentTurn + direction + names.length
+    ) % names.length;
+
+    // スキップされた人数分進める
+    for (let i = 0; i < skipCount; i++) {
+
+        currentTurn = (
+            currentTurn + direction + names.length
+        ) % names.length;
+
+    }
+
+    // 次のターンの準備
+    skipCount = 0;
+
+    chainActive = false;
+    chainValue = null;
+
+    waiting = false;
+
+    showGame();
+
+}
+
+
+// ========================
+// ホームに戻る
+// ========================
+
+function returnHome() {
+
+    // ゲーム画面を隠す
+    document.getElementById("game").style.display = "none";
+
+    // 設定画面を表示
+    document.getElementById("setting").style.display = "block";
+
+    // 名前入力欄をリセット
+    document.getElementById("nameInputs").innerHTML = "";
+
+    // ゲーム情報をリセット
+    names = [];
+    players = [];
+
+    currentTurn = 0;
+    direction = 1;
+
+    currentCard = null;
+
+    skipCount = 0;
+    plus = 0;
+
+    waiting = false;
+    gameEnd = false;
+
+    chainActive = false;
+    chainValue = null;
+
+    // ホームボタンを隠す
+    document.getElementById("homeButton").hidden = true;
+
+}
+
+</script>
+
+</body>
+</html>

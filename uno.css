@@ -1,0 +1,160 @@
+.logo {
+    width: 250px;
+    max-width: 80%;
+    height: auto;
+    display: block;
+    margin: 10px auto;
+    object-fit: contain;
+}
+/* ========================
+   スマホ対応
+======================== */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 8px;
+        overflow-x: hidden;
+    }
+
+    header {
+        padding: 12px 8px;
+        margin-bottom: 12px;
+    }
+
+    header h1 {
+        font-size: 36px;
+        letter-spacing: 6px;
+    }
+
+    header p {
+        font-size: 11px;
+        letter-spacing: 2px;
+    }
+
+    .logo {
+        width: 200px;
+        max-width: 85%;
+    }
+
+    .panel {
+        width: 100%;
+        padding: 14px 8px;
+        margin: 12px auto;
+    }
+
+    h2 {
+        font-size: 21px;
+    }
+
+    #turnText {
+        font-size: 23px;
+    }
+
+    #playerInfo {
+        gap: 6px;
+        margin: 12px 0;
+    }
+
+    .player-chip {
+        padding: 8px 10px;
+        font-size: 13px;
+    }
+
+    .current-area {
+        width: 100%;
+        padding: 12px 5px;
+        margin: 12px auto;
+    }
+
+    /* カード */
+    .card {
+        width: 52px;
+        height: 78px;
+        font-size: 23px;
+        border-width: 3px;
+        flex-shrink: 0;
+    }
+
+    /* 手札 */
+    #hand {
+        justify-content: center;
+        gap: 6px;
+        margin: 15px auto;
+        padding: 0 2px;
+    }
+
+    #message {
+        font-size: 15px;
+        line-height: 1.6;
+    }
+
+    /* ボタン */
+    button {
+        max-width: 100%;
+        padding: 13px 15px;
+        font-size: 15px;
+        margin: 5px 2px;
+        touch-action: manipulation;
+    }
+
+    input {
+        max-width: 90%;
+        font-size: 16px;
+    }
+
+    #playerCount {
+        width: 100px;
+    }
+
+    #passScreen {
+        padding: 22px 8px;
+    }
+
+    #passScreen h2 {
+        font-size: 23px;
+    }
+
+    #passScreen p {
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    #drawButton,
+    #finishButton {
+        width: 90%;
+        max-width: 280px;
+    }
+
+    #startButton {
+        width: 90%;
+        max-width: 280px;
+    }
+
+    .footer {
+        margin: 20px 5px;
+    }
+}
+
+/* さらに小さいスマホ */
+@media (max-width: 380px) {
+
+    .card {
+        width: 45px;
+        height: 68px;
+        font-size: 20px;
+    }
+
+    #hand {
+        gap: 4px;
+    }
+
+    header h1 {
+        font-size: 30px;
+    }
+
+    .panel {
+        padding: 10px 5px;
+    }
+
+}
