@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -409,6 +408,11 @@ button:disabled {
         </p>
 
         <p>準備ができたらボタンを押してください。</p>
+
+        <!-- ★今回追加：次の人の名前を表示 -->
+        <p id="nextPlayerText"
+           style="font-weight: bold; color: #8a3425; font-size: 20px;">
+        </p>
 
         <button onclick="nextTurn()">
             次のお客様へ
@@ -900,6 +904,9 @@ function finishTurn() {
     document.getElementById("handArea").style.display = "none";
     document.getElementById("passScreen").style.display = "block";
 
+    // ★交代画面で次の人を表示
+    showNextPlayer();
+
     document.getElementById("message").textContent =
         "お会計です！次のお客様へどうぞ。";
 
@@ -938,10 +945,39 @@ function drawCard() {
     document.getElementById("handArea").style.display = "none";
     document.getElementById("passScreen").style.display = "block";
 
+    // ★交代画面で次の人を表示
+    showNextPlayer();
+
     document.getElementById("message").textContent =
         names[currentTurn] + " は " + drawCount + "枚引きました。";
 
     document.getElementById("plusInfo").textContent = "";
+
+}
+
+
+// ========================
+// 交代画面に次の人を表示
+// ========================
+
+function showNextPlayer() {
+
+    // 次の人を計算（リバース・スキップを反映）
+    let nextIndex = (
+        currentTurn + direction + names.length
+    ) % names.length;
+
+    // スキップされた人数分進める
+    for (let i = 0; i < skipCount; i++) {
+
+        nextIndex = (
+            nextIndex + direction + names.length
+        ) % names.length;
+
+    }
+
+    document.getElementById("nextPlayerText").textContent =
+        "次の人：" + names[nextIndex];
 
 }
 
